@@ -376,5 +376,113 @@
     "desde": "2026-12-23",
     "visita": "2026-12-23",
     "nota": "Pedida por quem cuida do radar, manter mesmo vazia. Fica na Lagoa da Conceição. Em 23/12/2026 não tinha nenhum evento publicado. A casa divulga mais em rede social, que não serve de fonte. Abrir em navegador."
+  },
+  {
+    "nome": "Pensa no Evento, todos os eventos de Florianópolis",
+    "url": "https://www.pensanoevento.com.br/eventos/busca/florianopolis-sc",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "A lista mais completa: ler em toda rodada, no navegador, rolando até o fim. Mostra data, hora e casa. Ignorar restaurantes, clubes, festas só com DJ, stand-up, yoga e réveillons sem atração anunciada. Serve para achar casas novas."
+  },
+  {
+    "nome": "Balbúrdia Cervejeira (Pensa no Evento)",
+    "url": "https://www.pensanoevento.com.br/locais/1790/balburdia-cervejeira-florianopolis",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Show quase todo dia. Entram bandas e tributos; duos de música de bar ficam de fora. Abrir em navegador."
+  },
+  {
+    "nome": "Secreto Listening Bar (Pensa no Evento)",
+    "url": "https://www.pensanoevento.com.br/locais/2706/secreto-listening-bar",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Shows intimistas, bandas locais e tributos. Abrir em navegador."
+  },
+  {
+    "nome": "Delfino 146 (Pensa no Evento)",
+    "url": "https://www.pensanoevento.com.br/locais/343/delfino-146",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Jazz, MPB e samba. Abrir em navegador."
+  },
+  {
+    "nome": "Berlin Floripa (Pensa no Evento)",
+    "url": "https://www.pensanoevento.com.br/locais/1506/berlin-floripa",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Entram os shows; competição musical e karaokê ficam de fora. Abrir em navegador."
+  },
+  {
+    "nome": "Bar do Boni (Pensa no Evento)",
+    "url": "https://www.pensanoevento.com.br/locais/1513/bar-do-boni",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Roda de samba às quartas no verão. Abrir em navegador."
+  },
+  {
+    "nome": "Seu Antônio (Pensa no Evento)",
+    "url": "https://www.pensanoevento.com.br/locais/393/seu-antonio",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Samba e pagode aos domingos. Abrir em navegador."
+  },
+  {
+    "nome": "Vila dos Araçás (Pensa no Evento)",
+    "url": "https://www.pensanoevento.com.br/locais/123/vila-dos-aracas",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Só shows nacionais; festas com DJ ficam de fora. Abrir em navegador."
+  },
+  {
+    "nome": "Espartano Surf House (Pensa no Evento)",
+    "url": "https://www.pensanoevento.com.br/locais/1536/espartano-surf-house",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Só shows; festas com DJ ficam de fora. Abrir em navegador."
+  },
+  {
+    "nome": "Vilarejo Beach (Pensa no Evento)",
+    "url": "https://www.pensanoevento.com.br/locais/3232/vilarejo-beach",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Pagode e samba no norte da Ilha. Abrir em navegador."
+  },
+  {
+    "nome": "AMO Floripa Sunset (Pensa no Evento)",
+    "url": "https://www.pensanoevento.com.br/locais/3206/amo-floripa-sunset",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Só shows; festas de funk ficam de fora. Abrir em navegador."
+  },
+  {
+    "nome": "Graffi Beach House (Pensa no Evento)",
+    "url": "https://www.pensanoevento.com.br/locais/801/graffi-beach-house",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Forró e shows na praia, no Campeche. Abrir em navegador."
   }
 ]
