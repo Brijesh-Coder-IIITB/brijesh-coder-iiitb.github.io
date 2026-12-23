@@ -603,12 +603,12 @@ footer .logo{--logo2:#fffaf7}
 .tit h1{font-size:clamp(34px,4.4vw,58px);line-height:1.04;max-width:15.5em}
 @media(max-width:640px){.logo{height:46px}}@media(max-width:374px){.tit h1{font-size:29px}}
 /* ---------- hero original: sol, halos e ondas ---------- */
-.hero{--h1:light-dark(#fff2e3,#1b4350);--h2:light-dark(#fde6d2,#17414a);--h3:light-dark(#dcf0ed,#14363f);position:relative;overflow:hidden;isolation:isolate;--pt:clamp(34px,4.4vw,56px);--pb:clamp(84px,10vw,138px);display:flex;flex-direction:column;justify-content:center;min-height:clamp(330px,34vw,470px);--sp:clamp(18px,3.4vw,52px);margin:14px calc(-1*var(--sp)) 26px;border-radius:28px;padding:var(--pt) var(--sp) var(--pb);background:linear-gradient(118deg,var(--h1) 0%,var(--h2) 44%,var(--h3) 100%)}
+.hero{--h1:light-dark(#fff2e3,#1b4350);--h2:light-dark(#fde6d2,#17414a);--h3:light-dark(#dcf0ed,#14363f);position:relative;overflow:hidden;isolation:isolate;--pt:clamp(34px,4.4vw,56px);--pb:clamp(84px,10vw,138px);display:flex;flex-direction:column;justify-content:flex-start;min-height:clamp(330px,34vw,470px);--sp:clamp(18px,3.4vw,52px);margin:14px calc(-1*var(--sp)) 26px;border-radius:28px;padding:var(--pt) var(--sp) var(--pb);background:linear-gradient(118deg,var(--h1) 0%,var(--h2) 44%,var(--h3) 100%)}
 .hero::before{content:"";position:absolute;z-index:-1;right:clamp(10px,6vw,110px);top:calc(50% + (var(--pt) - var(--pb))/2);transform:translateY(-50%);width:clamp(110px,15vw,210px);aspect-ratio:1;border-radius:50%;background:linear-gradient(160deg,#ffd9a3,#f9b878);box-shadow:0 0 0 clamp(16px,2.4vw,34px) light-dark(rgba(250,204,145,.34),rgba(250,204,145,.12)),0 0 0 clamp(36px,5.4vw,76px) light-dark(rgba(250,204,145,.2),rgba(250,204,145,.06));opacity:light-dark(1,.8)}
 .hwave{position:absolute;z-index:-1;left:0;right:0;bottom:0;width:100%;height:clamp(70px,9vw,120px);display:block}
 .hwave .w1{fill:light-dark(rgba(106,191,222,.3),rgba(106,191,222,.16))}.hwave .w2{fill:light-dark(rgba(133,214,207,.42),rgba(133,214,207,.14))}
 .hero .eyebrow,.hero .sub{color:var(--soft)}
-.hero .sub b{display:block;font-weight:600;font-size:clamp(20px,2.4vw,34px);line-height:1.25;letter-spacing:-.03em;color:var(--ink)}.hero .sub span{display:block;margin-top:6px}.hero .sub b+span{margin-top:clamp(14px,1.4vw,20px)}
+.hero .sub b{display:block;font-weight:600;font-size:clamp(20px,2.4vw,34px);line-height:1.25;letter-spacing:-.03em;color:var(--ink)}/* data no rodapé do hero, com o mesmo respiro do topo */.hero .sub .dt{position:absolute;left:var(--sp);right:var(--sp);bottom:var(--pt);line-height:1.2}.hero .sub .dt span{display:block}.hero .sub .dt span+span{margin-top:4px}
 .hero h1{font:700 clamp(40px,6.4vw,92px)/.95 var(--head);letter-spacing:-.055em}
 .cab .w{padding-top:22px}
 .cab .btn.pri{border-radius:12px;font-weight:700;font-size:14px;min-height:44px}
@@ -1280,7 +1280,7 @@ function render(){
 let atual='';
 function renderSub(){
   const aviso=/^sem conexão/.test(syncMsg)?syncMsg[0].toUpperCase()+syncMsg.slice(1)+'.':'';
-  $('sub').innerHTML='<b>Teatro, shows e exposições</b>'+(atual?`<span>Última atualização em ${br(atual.slice(0,10))}</span>`:'')+(aviso?`<span>${esc(aviso)}</span>`:'');
+  $('sub').innerHTML='<b>Teatro, shows e exposições</b>'+'<div class="dt">'+(atual?`<span>Última atualização em ${br(atual.slice(0,10))}</span>`:'')+(aviso?`<span>${esc(aviso)}</span>`:'')+'</div>';
 }
 /* reserva o espaço da frase do topo antes de a agenda chegar (fica invisível) */
 function cascaSub(){
