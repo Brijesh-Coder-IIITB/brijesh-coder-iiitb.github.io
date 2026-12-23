@@ -800,7 +800,7 @@ footer .fl .ic{width:16px;height:16px;stroke-width:1.5;transform:rotate(-90deg)}
    <select id="venue"><option value="">Todos</option></select><svg class="ic trail"><use href="#i-chev"/></svg></div></div>
   <div class="mf"><label for="from">De</label><div class="fld" id="fFrom"><input type="date" id="from"></div></div>
   <div class="mf"><label for="to">Até</label><div class="fld" id="fTo"><input type="date" id="to"></div></div>
-  <div class="mf"><label for="ver">Verificação</label><div class="fld" id="fVer"><select id="ver"><option value="">Qualquer</option><option value="oficial">Fonte oficial</option><option value="imprensa">Imprensa ou agregador</option><option value="confirmar">A confirmar</option></select><svg class="ic trail"><use href="#i-chev"/></svg></div></div>
+  <div class="mf"><label for="ver">Verificação</label><div class="fld" id="fVer"><select id="ver"><option value="">Qualquer</option><option value="oficial">Fonte oficial</option><option value="imprensa">Imprensa ou agregador</option></select><svg class="ic trail"><use href="#i-chev"/></svg></div></div>
   <div class="mf"><label for="price">Preço</label><div class="fld" id="fPrice"><select id="price"><option value="">Qualquer</option><option value="free">Só gratuitos</option><option value="paid">Só pagos</option></select><svg class="ic trail"><use href="#i-chev"/></svg></div></div>
   <label class="tog" for="showNo"><input type="checkbox" id="showNo"><span class="sw" aria-hidden="true"></span>Mostrar os que descartei</label>
  </div>
@@ -905,7 +905,7 @@ footer .fl .ic{width:16px;height:16px;stroke-width:1.5;transform:rotate(-90deg)}
 <div class="w fbase">
  <div class="fx">
   <p id="confTxt">Agenda atualizada diariamente.</p>
-  <p><b>A confirmar</b>: falta local ou horário, ou só apareceu em listagem. Confira antes de comprar.</p>
+  <p>Só aparecem eventos confirmados na fonte. Quando falta só o valor, avisamos.</p>
  </div>
  <div class="fl"><button type="button" id="fPriv">Privacidade</button><a href="#">Voltar ao topo<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 </div></footer>
@@ -1097,7 +1097,6 @@ function tagsHtml(e,it){
   if(isNew(e)&&EV.some(x=>!isNew(x)))out.push(`<span class="tg s-new">${e.updated&&desde()&&e.added<=desde()?'Atualizado':'Novo'}</span>`);
   if(isPast(e))out.push('<span class="tg s-past">Já passou</span>');
   else if(!single&&left!==null&&left>=0&&left<=14)out.push(`<span class="tg s-warn">Termina ${left===0?'hoje':'em '+left+(left===1?' dia':' dias')}</span>`);
-  if(e.ver==='confirmar')out.push('<span class="tg s-warn">A confirmar</span>');
   if(e.free)out.push('<span class="tg p-free">Gratuito</span>');
   const d=it&&it.decision;
   if(d==='vou'||d==='talvez'||d==='fui')out.push(`<span class="tg m-dec">${d==='vou'?'Vou':d==='talvez'?'Talvez':'Fui'}</span>`);
@@ -1130,8 +1129,7 @@ function flags(e){
   const it=items[e.id]||{},o=[];
   if(e.free)o.push('<span class="fl-free">Gratuito</span>');
   if(isNew(e)&&EV.some(x=>!isNew(x)))o.push(`<span class="fl-new">${e.updated&&desde()&&e.added<=desde()?'Atualizado':'Novo'}</span>`);
-  if(e.ver==='confirmar')o.push('<span class="fl-warn">A confirmar</span>');
-  else if(dated(e)&&!hourOf(e))o.push('<span class="fl-warn">Horário a confirmar</span>');
+  if(dated(e)&&!hourOf(e))o.push('<span class="fl-warn">Horário a confirmar</span>');
   const d={vou:'Vou',talvez:'Talvez',fui:'Fui',nao:'Não vou'}[it.decision];if(d)o.push(`<span class="fl-dec${it.decision==='nao'?' nao':''}">${d}</span>`);
   if(it.note)o.push(`<span class="fl-note">${ic('note')}Nota</span>`);
   return o.length?`<span class="tl">${o.join('')}</span>`:'';
@@ -1883,7 +1881,7 @@ async function start(hot){
   restore(hot);
   const casca=document.documentElement.classList;casca.add('carr');
   $('count').innerHTML='<b>0</b> eventos';renderQuick();renderDias();cascaSub();
-  try{const r=await (window.pedeEV||fetch('events.json',{cache:'no-store'}));EV=await r.json()}catch(err){casca.remove('carr');$('out').innerHTML='<div class="empty">Não consegui carregar a lista de eventos. Recarregue a página.</div>';return}
+  try{const r=await (window.pedeEV||fetch('events.json',{cache:'no-store'}));/* sem data, local ou horário confirmado, o evento não aparece; a marcação de quem o salvou fica guardada */EV=(await r.json()).filter(e=>e.ver!=='confirmar')}catch(err){casca.remove('carr');$('out').innerHTML='<div class="empty">Não consegui carregar a lista de eventos. Recarregue a página.</div>';return}
   fetch('status.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
     const m=/^(\d{4}-\d\d-\d\d)T(\d\d):(\d\d)$/.exec(d.atualizado);if(!m)return;
     atual=d.atualizado;renderSub();

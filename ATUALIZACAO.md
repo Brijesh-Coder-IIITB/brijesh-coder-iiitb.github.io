@@ -29,24 +29,30 @@ Só mudam em uma atualização: `events.json`, `status.json`, `fontes.json` e, s
 - Rodízio: visite as fontes ativas com `visita` mais antiga primeiro, sem deixar nenhuma mais de 7 dias sem leitura.
 
 ## Regras de verificação
+- **O que pode aparecer no site (obrigatória).** O principal é: nome, data, local, horário e a certeza de que o evento está de pé. Se qualquer um deles não puder ser confirmado, use `ver: "confirmar"`. A página esconde sozinha todo evento com `confirmar`; ele continua em `events.json` e as marcações das pessoas ficam guardadas.
+  - Faltou só o preço: o evento aparece, com `inteira: null`. A página avisa que o valor não foi encontrado.
+  - Link fora do ar ("evento não encontrado", 404, 410): procure outra fonte na mesma rodada. Achou, troque `url` e `src`. Não achou, `ver: "confirmar"`. Nunca deixe no ar um evento cujo link não abre.
+  - Única exceção de horário: festival de vários dias com datas publicadas no site oficial. Aparece com `"A confirmar"` no horário.
+  - Evento novo sem o principal confirmado pode ser gravado com `confirmar`, para ser buscado todo dia, sem aparecer.
+  - Quando confirmar, mude `ver` para `oficial` ou `imprensa`, limpe o aviso de `why` e atualize `updated`. Ele volta à lista sozinho.
 - **Conferência dupla (obrigatória, vale para todos os eventos).** Nenhuma informação entra ou continua no ar com uma leitura só. Confira nome, data, horário, local, preço e situação (confirmado, mudou, adiado, cancelado, esgotado):
-  1. **Primeira conferência:** rode `python3 ferramentas/conferir.py`. Ele separa os eventos que vencem no dia e compara nome, data e horário com a página de origem. Abra e leia tudo o que sair em DIVERGE ou LER À MÃO. Se ele não tiver acesso à internet, abra as páginas uma a uma.
+  1. **Primeira conferência:** rode `python3 ferramentas/conferir.py`. Ele abre o link de todos os eventos futuros, mostra os que saíram do ar, separa os que vencem no dia e compara nome, data e horário com a página de origem. Resolva tudo o que sair em LINK FORA DO AR e leia tudo o que sair em DIVERGE ou LER À MÃO. Se ele não tiver acesso à internet, abra as páginas uma a uma.
   2. **Segunda conferência:** depois de editar, releia a fonte e compare de novo com o que ficou gravado, campo por campo. Sempre que houver, use outra fonte: a agenda da própria casa, a bilheteria ou a imprensa. A página da casa no Pensa no Evento mostra todas as datas de uma vez.
   3. **Prazos:** evento de hoje até depois de amanhã, todo dia. Os demais, a cada 7 dias. Os "a confirmar", todo dia.
   4. Grave em `checado` a data (`AAAA-MM-DD`) em que as duas conferências foram feitas de verdade. Nunca grave sem ter lido. O validador reprova a rodada quando algum prazo vence.
   5. **Fontes que discordam:** vale a casa ou a página de venda oficial. Se não der para decidir, use `ver: "confirmar"` e explique em `why`.
-  6. **Página que saiu do ar, ou evento que sumiu da agenda da casa:** mude para `ver: "confirmar"` e avise no começo de `why`. Só escreva "Cancelado: " com aviso da casa, do artista ou da produção.
+  6. **Página que saiu do ar, ou evento que sumiu da agenda da casa:** mude para `ver: "confirmar"` (sai da vista) e anote o motivo em `why`. Só escreva "Cancelado: " com aviso da casa, do artista ou da produção.
   7. **Site que recusa a leitura:** não insista. Procure outra fonte. Se nenhuma confirmar até o prazo, mude para `ver: "confirmar"`.
 - Abra a página de cada evento novo antes de incluir. Resultado de busca não basta.
-- Data, horário, local e preço só entram se estiverem escritos na página. Não deduza. Sem horário: `"A confirmar"`. Sem preço: `inteira: null`.
+- Data, horário, local e preço só entram se estiverem escritos na página. Não deduza. Sem horário: `"A confirmar"` e `ver: "confirmar"`. Sem preço: `inteira: null`.
 - `ver`: `oficial` (site do espaço, do órgão ou do artista), `imprensa` (veículo, página de venda ou agregador), `confirmar` (só uma listagem, ou falta local ou horário).
 - Agregador que reproduz o post da própria casa, do artista ou da produção com a data e o local, e informa o horário, vale como `imprensa`.
-- **Checagem diária dos "a confirmar" (obrigatória).** Em toda rodada, qualquer que seja o dia da semana e antes de procurar eventos novos, cheque um por um todos os eventos que ainda não passaram e que têm `ver: "confirmar"` ou "A confirmar" no horário:
+- **Checagem diária dos "a confirmar" (obrigatória).** Em toda rodada, qualquer que seja o dia da semana e antes de procurar eventos novos, cheque um por um todos os eventos que ainda não passaram, inclusive os que estão fora da vista, e que têm `ver: "confirmar"` ou "A confirmar" no horário:
   1. Abra a página do evento. Depois procure pelo nome do artista ou da turnê, cidade e data: site da casa, bilheteria (101 Tickets, Minha Entrada, Pensa no Evento, Articket) e imprensa. Os agregadores costumam guardar local e preço antigos.
   2. Achou o que faltava: preencha horário, local, preço e link, mude `ver` para `oficial` ou `imprensa` e atualize `updated`. Mudou de local ou de data: diga no começo de `why`. Foi cancelado: siga a regra de cancelamento.
   3. Não achou: deixe como está, sem mudar `updated`.
   4. Nos dois casos, grave `checado` com a data de hoje. O validador reprova a rodada se faltar algum.
-  5. No resumo, diga quais foram confirmados, quais mudaram e quais continuam a confirmar.
+  5. No resumo, diga quais foram confirmados, quais mudaram e quais continuam fora da vista.
 - Reconfira os eventos futuros que já estão na lista, começando pelos próximos 30 dias e pelos `confirmar`: data, horário, local, preço, cancelamento e prorrogação.
 - Complete o que estiver faltando (horário, preço), troque link quebrado e prefira a página de venda ou oficial à imprensa.
 
