@@ -61,6 +61,13 @@ if data(st.get('conferido')):
     c0 = st['conferido']; mais = lambda k: (D.date.fromisoformat(c0) + D.timedelta(k)).isoformat()
     for e in ev:
         if (e.get('end') or '9999') < c0: continue
+        # o principal (nome, data, local, horário) precisa estar confirmado para o evento aparecer
+        if e.get('ver') != 'confirmar':
+            y = lambda m: err.append(f"{e.get('id')}: {m}; use ver \"confirmar\" (o evento sai da vista até ser confirmado)")
+            festival = e.get('ver') == 'oficial' and (e.get('start') or '') < (e.get('end') or '')
+            if 'a confirmar' in str(e.get('time')).lower() and not festival: y('horário não confirmado')
+            if 'a confirmar' in f"{e.get('venue')} {e.get('area')}".lower(): y('local não confirmado')
+            if re.search(r'saiu do ar|sem aviso de cancelamento', str(e.get('why')), re.I): y('o texto diz que a fonte saiu do ar')
         c = e.get('checado'); conf = e.get('ver') == 'confirmar' or 'a confirmar' in str(e.get('time')).lower()
         if not data(c) or c > hoje[:10]: err.append(f"{e.get('id')}: checado ausente ou inválido"); continue
         if conf and c < c0: err.append(f"{e.get('id')}: está a confirmar e não foi conferido nesta rodada")
@@ -91,5 +98,7 @@ except Exception as e:
 if err: print('REPROVADO'); print('\n'.join('- ' + m for m in err)); sys.exit(1)
 nov = [i for i in ids if i not in old]; alt = [e['id'] for e in ev if e['id'] in old and e != old[e['id']]]
 print(f'APROVADO: {len(ev)} eventos, {len(nov)} novos, {len(alt)} alterados')
+esc = [e['id'] for e in ev if e.get('ver') == 'confirmar' and (e.get('end') or '9999') >= hoje[:10]]
+print(f'Fora da vista, à espera de confirmação: {len(esc)}', *esc)
 for i in nov: print('  novo:', i)
 for i in alt: print('  alterado:', i)
