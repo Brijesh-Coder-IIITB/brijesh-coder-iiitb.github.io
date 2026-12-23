@@ -1203,7 +1203,11 @@ function typeCover(e){
     'M0 208C60 190 120 188 200 204S320 226 400 206V300H0Z|M0 250C90 232 150 230 230 244S340 256 400 240V300H0Z'][w].split('|');
   return `<div class="tcv" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" focusable="false"><g class="sn"><circle cx="${x*4}" cy="${y*3}" r="86"/><circle cx="${x*4}" cy="${y*3}" r="66"/><circle cx="${x*4}" cy="${y*3}" r="46"/></g><path class="w1" d="${W[0]}"/><path class="w2" d="${W[1]}"/></svg><span class="tv">${esc(e.venue)}</span></div>`;
 }
+/* ilustrações do radar, uma por local; valem para qualquer evento sem imagem própria */
+const LOCAIS={"Balbúrdia Cervejeira":'balburdia',"Delfino 146":'delfino',"Franz Cabaret":'franz',"Secreto Listening Bar":'secreto',"John Bull Pub Floripa":'johnbull',"Jazzinn Gastrobar":'jazzinn',"O Araçá":'araca',"Arena Opus":'arenaopus',"Stage Music Park":'stage',"Bar DeRaiz":'deraiz',"Garden Family & Friends":'garden',"Teatro Ademir Rosa (CIC)":'cic',"MASC (CIC)":'cic',"MIS/SC (CIC)":'cic',"Sala Lindolf Bell (CIC)":'cic',"Espaço Oficinas Jayro Schmidt (CIC)":'cic',"Casa diPraia":'dipraia',"Célula Showcase":'celula',"Teatro Governador Pedro Ivo":'pedroivo'};
 function photoFor(e){
+  const il=LOCAIS[e.venue];
+  if(il&&(!e.photo||e.photoKind==='local'))return {src:'img/l/'+il+'.svg',ill:false,credit:'Ilustração do Radar cultural, inspirada no local.'};
   if(e.photo&&e.photoKind==='local')return {src:e.photo,ill:'Foto do local',pos:e.photoPos,credit:'Foto do local, não do show. Imagem: '+(e.imgSrc||'site do local')};
   if(e.photo)return {src:e.photo,ill:false,pos:e.photoPos,credit:'Imagem: '+(e.imgSrc||'fonte oficial')};
   return {src:null,ill:false,credit:'Sem foto: a capa é um desenho do site com o nome do local.'};
