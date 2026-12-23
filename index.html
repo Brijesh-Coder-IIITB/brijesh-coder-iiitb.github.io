@@ -652,6 +652,7 @@ nav.w{padding-top:18px}
 .pfm button{display:block;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:none;color:inherit;font:600 14.5px/1.3 var(--head);text-align:left;cursor:pointer}
 .pfm button:hover{background:var(--actbg)}
 .sybar[hidden]{display:none}.sybar .btn,.syf .btn{min-height:44px}
+#exDlg [hidden]{display:none}
 #syDlg,#cvDlg,#rvDlg,#exDlg,#pvDlg{width:min(440px,calc(100vw - 32px));max-width:none;padding:0;border:0;border-radius:22px;background:var(--sheet);color:var(--ink)}#syDlg::backdrop,#cvDlg::backdrop,#rvDlg::backdrop,#exDlg::backdrop,#pvDlg::backdrop{background:rgba(14,38,46,.45)}
 #pvDlg{width:min(600px,calc(100vw - 32px))}.pv h3{margin:22px 0 6px;font:700 17px/1.3 var(--head)}.pv h2:focus{outline:none}.pv a{color:var(--act);font-weight:600;text-underline-offset:4px}.evd.pv{padding-top:0}.pv .top{position:sticky;top:0;z-index:2;margin:0 0 4px;padding:18px 0 12px;background:var(--sheet)}.pv p{margin-bottom:10px;overflow-wrap:anywhere}.syf .btn.perigo{border-color:#a3321c;background:#a3321c;color:#fff}
 .evd.syf{display:block;padding:26px}.syf .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px}.syf h2{margin:0;font:800 24px/1.1 var(--head);letter-spacing:-.03em}
@@ -879,7 +880,7 @@ footer .fim{justify-content:flex-end}footer .fl .ic{width:16px;height:16px;strok
 </div></dialog>
 <dialog id="exDlg" aria-labelledby="exTitle"><form class="evd syf" id="exForm" novalidate>
  <div class="top"><h2 id="exTitle">Excluir meu perfil</h2><button type="button" class="xbtn" id="exClose" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
- <p>Isso apaga seu nome, seu código, sua chave reserva, suas marcações e suas notas. Não dá para desfazer.</p>
+ <p id="exTxt">Isso apaga seu nome, seu código, sua chave reserva, suas marcações e suas notas. Não dá para desfazer.</p>
  <label for="exNome" id="exNomeL">Digite seu nome para confirmar</label><input id="exNome" type="text" maxlength="30" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="exErr">
  <p class="sye" id="exErr" aria-live="polite"></p>
  <button type="submit" class="btn pri perigo" id="exOk">Excluir para sempre</button>
@@ -897,7 +898,7 @@ footer .fim{justify-content:flex-end}footer .fl .ic{width:16px;height:16px;strok
  <p>Outros perfis não veem o seu. Quem cuida da agenda tem acesso ao banco de dados, então não escreva nada íntimo nas notas.</p>
  <p>Os dados dos perfis ficam na Cloudflare, e a página, no GitHub. As letras vêm do Google. Essas empresas recebem seu endereço de internet quando você abre o site e podem guardar dados fora do Brasil. O Claude, da Anthropic, ajuda a cuidar da agenda e lê o nome e o horário dos cadastros novos.</p>
  <h3>Como excluir</h3>
- <p>Clique no seu nome, no topo, e em “Excluir meu perfil”. O perfil some na hora. Cópias de segurança automáticas podem durar até 30 dias. Em outros aparelhos seus, limpe também os dados do site.</p>
+ <p>Clique no seu nome, no topo, e em “Excluir meu perfil”. O perfil some na hora. Cópias de segurança automáticas podem durar até 30 dias. Em outros aparelhos seus, limpe também os dados do site. Só o perfil que administra o site não pode ser excluído, porque é ele que cria os convites.</p>
  <h3>Responsável e contato</h3>
  <p>Responsável: Heber Alvares. Para ver, corrigir ou excluir seus dados, ou falar sobre alguma informação da agenda, escreva para <a href="mailto:heber.alvares@gmail.com">heber.alvares@gmail.com</a>.</p>
  <p class="syd">Atualizado em 23/12/2026.</p>
@@ -1501,7 +1502,7 @@ function syUI(){
   $('syBar').hidden=!API||mode!=='local'||!convite;
   $('rvBar').hidden=mode!=='sync'||!perfil||perfil.reserva!==false||le('radar-sem-reserva')===perfil.id;
   const nm=perfil?perfil.nome:'Meu perfil';
-  $('pf').innerHTML=!API?'':mode==='local'?'<button type="button" class="pfb entra" id="pfEntrar">Entrar</button>':mode!=='sync'?'':`<button type="button" class="pfb" id="pfBtn" aria-expanded="false" aria-controls="pfMenu" aria-label="Perfil: ${esc(nm)}"><span class="pfa" aria-hidden="true">${esc([...nm][0].toUpperCase())}</span><span class="nm">${esc(nm)}</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button><div class="pfm" id="pfMenu" hidden>${perfil&&perfil.dono?'<button type="button" id="syConv">Convidar amigos</button>':''}<button type="button" id="syCodT">Trocar meu código</button><button type="button" id="syRsv">${perfil&&perfil.reserva?'Nova chave reserva':'Criar chave reserva'}</button><button type="button" id="sySair">Desconectar este aparelho</button>${perfil&&!perfil.dono?'<button type="button" id="syExc">Excluir meu perfil</button>':''}</div>`;
+  $('pf').innerHTML=!API?'':mode==='local'?'<button type="button" class="pfb entra" id="pfEntrar">Entrar</button>':mode!=='sync'?'':`<button type="button" class="pfb" id="pfBtn" aria-expanded="false" aria-controls="pfMenu" aria-label="Perfil: ${esc(nm)}"><span class="pfa" aria-hidden="true">${esc([...nm][0].toUpperCase())}</span><span class="nm">${esc(nm)}</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button><div class="pfm" id="pfMenu" hidden>${perfil&&perfil.dono?'<button type="button" id="syConv">Convidar amigos</button>':''}<button type="button" id="syCodT">Trocar meu código</button><button type="button" id="syRsv">${perfil&&perfil.reserva?'Nova chave reserva':'Criar chave reserva'}</button><button type="button" id="sySair">Desconectar este aparelho</button>${perfil?'<button type="button" id="syExc">Excluir meu perfil</button>':''}</div>`;
 }
 function setPerfil(p){if(!p)return;if(perfil&&perfil.id===p.id)p={...perfil,...p};const t=JSON.stringify(p),mudou=t!==JSON.stringify(perfil);perfil=p;guarda('radar-perfil',t);if(mudou)syUI()}
 function syncJa(ms=500){clearTimeout(syT);syT=setTimeout(sincronizar,ms)}
@@ -1653,12 +1654,18 @@ $('rvNao').addEventListener('click',()=>{if(perfil)guarda('radar-sem-reserva',pe
 /* privacidade e exclusão do perfil */
 for(const i of ['fPriv','syPriv'])$(i).addEventListener('click',()=>{$('pvDlg').showModal();$('pvDlg').scrollTop=0;$('pvTitle').focus({preventScroll:true})});
 $('pvClose').addEventListener('click',()=>$('pvDlg').close());
-function exAbrir(){$('exForm').reset();$('exErr').textContent='';$('exNomeL').textContent=`Digite ${perfil.nome} para confirmar`;$('exDlg').showModal();$('exNome').focus()}
+const EXTXT=$('exTxt').textContent;
+/* o perfil que administra o site não pode ser excluído: a janela explica em vez de esconder a opção */
+function exAbrir(){const dono=!!perfil.dono;$('exForm').reset();$('exErr').textContent='';
+  $('exTxt').textContent=dono?'Este perfil administra o site e cria os convites. Se ele fosse excluído, ninguém mais conseguiria entrar, por isso ele não pode ser apagado por aqui. Os perfis dos convidados podem.':EXTXT;
+  for(const i of ['exNomeL','exNome','exErr','exOk'])$(i).hidden=dono;$('exNao').textContent=dono?'Entendi':'Manter meu perfil';
+  $('exNomeL').textContent=`Digite ${perfil.nome} para confirmar`;$('exDlg').showModal();$(dono?'exNao':'exNome').focus()}
 for(const i of ['exClose','exNao'])$(i).addEventListener('click',()=>$('exDlg').close());
 $('exForm').addEventListener('input',()=>{$('exErr').textContent=''});
 $('exForm').addEventListener('submit',async e=>{
   e.preventDefault();const ok=$('exOk'),nome=$('exNome').value;
   if(ok.getAttribute('aria-busy')==='true')return;
+  if(perfil&&perfil.dono)return;
   if(!perfil||nomeId(nome)!==nomeId(perfil.nome)){$('exErr').textContent='O nome não é igual ao do seu perfil.';$('exNome').focus();return}
   ok.setAttribute('aria-busy','true');ok.textContent='Excluindo...';
   try{
