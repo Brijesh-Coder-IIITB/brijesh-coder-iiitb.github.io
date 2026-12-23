@@ -51,6 +51,11 @@ for e in ev:
 sumiu = set(old) - ids
 if sumiu: err.append(f'eventos apagados: {sorted(sumiu)}')
 if not data(st.get('conferido')): err.append('status.json: conferido inválido')
+hoje = (D.datetime.now(D.timezone.utc) - D.timedelta(hours=3)).strftime('%Y-%m-%dT%H:%M')
+at = st.get('atualizado')
+if not re.fullmatch(r'\d{4}-\d\d-\d\dT([01]\d|2[0-3]):[0-5]\d', str(at)) or not data(at[:10]): err.append('status.json: atualizado fora do formato AAAA-MM-DDTHH:MM')
+elif at > hoje: err.append('status.json: atualizado está no futuro (use a hora de São Paulo)')
+elif data(st.get('conferido')) and at[:10] < st['conferido']: err.append('status.json: atualizado é anterior a conferido')
 if not isinstance(st.get('curadoria'), str) or not 20 < len(st['curadoria']) < 400 or '\u2014' in st['curadoria']: err.append('status.json: curadoria inválida')
 mud = [l[3:] for l in git('status', '--porcelain', '-uall').splitlines()] + git('diff', '--name-only', 'origin/main', 'HEAD').split()
 fora = sorted({m for m in mud if m not in ('events.json', 'status.json', 'fontes.json') and not m.startswith('img/')})
