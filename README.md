@@ -1,4 +1,4 @@
-# Radar cultural
+# Ilha em Cartaz
 
 Agenda de teatro, shows e exposições em Florianópolis.
 
@@ -12,7 +12,7 @@ Agenda de teatro, shows e exposições em Florianópolis.
 
 ## Perfis
 Qualquer pessoa vê a agenda. Para usar as marcações em mais de um aparelho, cada uma cria um perfil (nome e código) com um link de convite, que só o dono gera no menu do perfil, no topo.
-Quem esquece o código usa a chave reserva (criada no menu do perfil, vale uma vez) ou troca o código por um aparelho ainda conectado. Ninguém, nem o dono, abre o perfil de outra pessoa pelo radar.
+Quem esquece o código usa a chave reserva (criada no menu do perfil, vale uma vez) ou troca o código por um aparelho ainda conectado. Ninguém, nem o dono, abre o perfil de outra pessoa pelo site.
 Cada pessoa pode excluir o próprio perfil no menu do nome (menos o dono, que gera os convites). O aviso de privacidade fica no rodapé: atualize o texto quando mudar o que é guardado.
 `servico/migracao-perfis.sql` leva o perfil único antigo para o novo formato, sem apagar nada.
 

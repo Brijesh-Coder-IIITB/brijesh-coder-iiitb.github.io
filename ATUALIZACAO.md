@@ -1,4 +1,4 @@
-# Como atualizar os eventos do radar
+# Como atualizar os eventos do Ilha em Cartaz
 
 Só mudam em uma atualização: `events.json`, `status.json`, `fontes.json` e, se necessário, `img/`. Nunca altere `index.html`, `servico/` ou `ferramentas/`.
 
