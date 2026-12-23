@@ -1308,8 +1308,10 @@ function renderFoot(){
   const base=()=>cloneS(FDEF),mk=p=>{const S=Object.assign(base(),p);return {S,n:visible(S).length}},ch=k=>{const S=base();toggleChip(k,S);return {S,n:visible(S).length}};
   const V={};for(const e of visible(base()))if(e.venue&&!/confirmar/i.test(e.venue))V[e.venue]=(V[e.venue]||0)+1;
   const casas=Object.entries(V).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt')).slice(0,5);
+  /* "Hoje" conta como o calendário: só o que tem data marcada, sem as exposições em cartaz */
+  const hoje=mk({when:'d:'+todayStr()});hoje.n=visible(hoje.S).filter(dated).length;
   const C=[['O que ver',[['Shows',mk({cat:['Show']})],['Exposições',mk({cat:['Exposição']})],['Teatro',mk({cat:['Teatro']})],['Gratuitos',mk({price:'free'})]]],
-    ['Quando',[['Hoje',mk({when:'today'})],['Fim de semana',mk({when:'weekend'})],['Próximos 7 dias',mk({when:'7'})],['Próximo mês',mk({when:'nextmonth'})]]],
+    ['Quando',[['Hoje',hoje],['Fim de semana',mk({when:'weekend'})],['Próximos 7 dias',mk({when:'7'})],['Próximo mês',mk({when:'nextmonth'})]]],
     ['Lugares',casas.map(([v])=>[v,mk({venue:v})])],
     ['Minhas marcações',['new','fol','vou','went'].map(k=>[CHIP_LABEL[k],ch(k)])]];
   fAt=[];
