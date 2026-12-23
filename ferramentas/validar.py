@@ -56,11 +56,16 @@ at = st.get('atualizado')
 if not re.fullmatch(r'\d{4}-\d\d-\d\dT([01]\d|2[0-3]):[0-5]\d', str(at)) or not data(at[:10]): err.append('status.json: atualizado fora do formato AAAA-MM-DDTHH:MM')
 elif at > hoje: err.append('status.json: atualizado está no futuro (use a hora de São Paulo)')
 elif data(st.get('conferido')) and at[:10] < st['conferido']: err.append('status.json: atualizado é anterior a conferido')
-# todo evento "a confirmar" que ainda não passou precisa ter sido checado na data da conferência
-for e in ev:
-    if (e.get('end') or '9999') < str(st.get('conferido')) or not (e.get('ver') == 'confirmar' or 'a confirmar' in str(e.get('time')).lower()): continue
-    c = e.get('checado')
-    if not data(c) or not str(st.get('conferido')) <= c <= hoje[:10]: err.append(f"{e.get('id')}: está a confirmar e não foi checado nesta rodada (procure de novo e grave checado)")
+# conferência dupla: todo evento que ainda não passou tem prazo para ser lido de novo
+if data(st.get('conferido')):
+    c0 = st['conferido']; mais = lambda k: (D.date.fromisoformat(c0) + D.timedelta(k)).isoformat()
+    for e in ev:
+        if (e.get('end') or '9999') < c0: continue
+        c = e.get('checado'); conf = e.get('ver') == 'confirmar' or 'a confirmar' in str(e.get('time')).lower()
+        if not data(c) or c > hoje[:10]: err.append(f"{e.get('id')}: checado ausente ou inválido"); continue
+        if conf and c < c0: err.append(f"{e.get('id')}: está a confirmar e não foi conferido nesta rodada")
+        elif c0 <= (e.get('start') or '') <= mais(2) and c < c0: err.append(f"{e.get('id')}: acontece até {mais(2)} e não foi conferido nesta rodada")
+        elif c < mais(-7): err.append(f"{e.get('id')}: última conferência em {c}, há mais de 7 dias")
 if not isinstance(st.get('curadoria'), str) or not 20 < len(st['curadoria']) < 400 or '\u2014' in st['curadoria']: err.append('status.json: curadoria inválida')
 mud = [l[3:] for l in git('status', '--porcelain', '-uall').splitlines()] + git('diff', '--name-only', 'origin/main', 'HEAD').split()
 fora = sorted({m for m in mud if m not in ('events.json', 'status.json', 'fontes.json') and not m.startswith('img/')})
