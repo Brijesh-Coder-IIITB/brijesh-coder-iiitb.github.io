@@ -20,7 +20,7 @@ Só mudam em uma atualização: `events.json`, `status.json`, `fontes.json` e, s
 - Em toda rodada, procure pelo menos uma fonte que ainda não esteja no cadastro: site ou agenda de teatro, centro cultural, museu, galeria, casa de show, grupo de teatro, universidade, prefeitura, produtora, bilheteria ou veículo local. Comece por teatro.
 - Comece pelas referências do dono: cada link que ele enviou aponta para uma casa, uma produtora e uma bilheteria. Procure a agenda de cada uma e o que mais publicam na Grande Florianópolis.
 - Pensa no Evento, Sympla e Blueticket só mostram preço no navegador. Para achar a venda de um evento visto em agregador, busque o nome da casa em pensanoevento.com.br/eventos/busca?q= e em blueticket.com.br/shows.
-- Minha Entrada, Ticketmaster, Eventim e Shotgun recusam navegador automático. Não insista: busque a data no site da casa e horário e preço na imprensa.
+- Ticketmaster, Eventim e Shotgun recusam navegador automático. Não insista: busque a data no site da casa e horário e preço na imprensa.
 - Caminhos: o local de um evento encontrado, links de agenda nas páginas visitadas, buscas por bairro ou por tipo de espaço.
 - Só entra fonte que você abriu, que publica eventos presenciais da Grande Florianópolis e que teve programação nos últimos 6 meses. Use o endereço da página de agenda, não a página inicial, quando houver.
 - Não entram: sites que exigem login, redes sociais, cópias de outros agregadores e páginas suspeitas.
@@ -32,6 +32,13 @@ Só mudam em uma atualização: `events.json`, `status.json`, `fontes.json` e, s
 - Abra a página de cada evento novo antes de incluir. Resultado de busca não basta.
 - Data, horário, local e preço só entram se estiverem escritos na página. Não deduza. Sem horário: `"A confirmar"`. Sem preço: `inteira: null`.
 - `ver`: `oficial` (site do espaço, do órgão ou do artista), `imprensa` (veículo, página de venda ou agregador), `confirmar` (só uma listagem, ou falta local ou horário).
+- Agregador que reproduz o post da própria casa, do artista ou da produção com a data e o local, e informa o horário, vale como `imprensa`.
+- **Checagem diária dos "a confirmar" (obrigatória).** Em toda rodada, qualquer que seja o dia da semana e antes de procurar eventos novos, cheque um por um todos os eventos que ainda não passaram e que têm `ver: "confirmar"` ou "A confirmar" no horário:
+  1. Abra a página do evento. Depois procure pelo nome do artista ou da turnê, cidade e data: site da casa, bilheteria (101 Tickets, Minha Entrada, Pensa no Evento, Articket) e imprensa. Os agregadores costumam guardar local e preço antigos.
+  2. Achou o que faltava: preencha horário, local, preço e link, mude `ver` para `oficial` ou `imprensa` e atualize `updated`. Mudou de local ou de data: diga no começo de `why`. Foi cancelado: siga a regra de cancelamento.
+  3. Não achou: deixe como está, sem mudar `updated`.
+  4. Nos dois casos, se o evento continuar a confirmar, grave `checado` com a data de hoje (`AAAA-MM-DD`). O validador reprova a rodada se faltar algum.
+  5. No resumo, diga quais foram confirmados, quais mudaram e quais continuam a confirmar.
 - Reconfira os eventos futuros que já estão na lista, começando pelos próximos 30 dias e pelos `confirmar`: data, horário, local, preço, cancelamento e prorrogação.
 - Todo evento futuro precisa ser reconferido pelo menos uma vez a cada 7 dias. Complete o que estiver faltando (horário, preço), troque link quebrado e prefira a página de venda ou oficial à imprensa.
 - Se não conseguir abrir a página de um evento existente, deixe como está.
@@ -46,7 +53,7 @@ Só mudam em uma atualização: `events.json`, `status.json`, `fontes.json` e, s
 - Sessões em dias diferentes: `time` começa com cada dia e hora, como `"Sáb 20h, dom 19h. 60 min. 14+"`. A página mostra os dois horários no resumo.
 - Preço que varia por setor: `inteira` recebe a menor inteira, como `"a partir de R$ 150,00"`, e `pnote` lista os outros setores.
 - `cat`: `Teatro`, `Show` ou `Exposição`. Exposição sem fim informado: `end: null`. Show de um dia: `end` igual a `start`.
-- Campos: `id, name, cat, start, end, time, venue, area, why, url, src, ver, base, tags, added, updated, free, inteira, pnote`. `base` é a relevância de 1 a 5. `area` é o bairro, ou `Florianópolis` se não informado.
+- Campos: `id, name, cat, start, end, time, venue, area, why, url, src, ver, base, tags, added, updated, free, inteira, pnote`. `base` é a relevância de 1 a 5. `checado` só existe nos eventos a confirmar. `area` é o bairro, ou `Florianópolis` se não informado.
 - Reaproveite nomes de local, bairros e tags que já existem.
 - `why`: uma ou duas frases com fatos da página (quem, o quê, por que é diferente). Sem elogio vazio e sem copiar o texto da fonte.
 - Texto em português do Brasil, sem travessão longo e sem emojis. Links sem `utm_`.

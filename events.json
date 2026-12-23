@@ -5,12 +5,12 @@
     "cat": "Show",
     "start": "2027-02-18",
     "end": "2027-02-18",
-    "time": "A confirmar",
+    "time": "Abertura 17h30. Menores de 16 com responsável",
     "venue": "Stage Music Park",
     "area": "Jurerê",
-    "why": "Show único em Florianópolis da turnê Surfilmusic, no Stage Music Park, em Jurerê. Ingressos pela Livepass.",
-    "url": "https://www.nsctotal.com.br/noticias/jack-johnson-volta-ao-brasil-com-show-unico-em-florianopolis-saiba-o-valor-e-como-adquirir-ingressos",
-    "src": "NSC Total",
+    "why": "Show único em Santa Catarina da turnê Surfilmusic, no Stage Music Park, em Jurerê, com abertura de Donavon Frankenreiter e G. Love.",
+    "url": "https://billboard.com.br/jack-johnson-shows-brasil-2027/",
+    "src": "Billboard Brasil",
     "ver": "imprensa",
     "base": 4,
     "tags": [
@@ -21,8 +21,8 @@
     "added": "2026-12-21",
     "free": false,
     "inteira": "R$ 290,60",
-    "pnote": "Pista Premium R$ 460,60 e Área VIP R$ 690,60. Fonte: NSC Total, venda pela Livepass. A página não informa o horário.",
-    "updated": "2026-12-21T12:00",
+    "pnote": "Pista Premium R$ 460,60 e Área VIP R$ 690,60. Venda pela Livepass.",
+    "updated": "2026-12-23T17:34",
     "photo": "img/stage-music-park-local.jpg",
     "imgSrc": "site do Music Park",
     "photoKind": "local",
@@ -664,7 +664,8 @@
     "pnote": null,
     "inteira": null,
     "photo": "img/maratona-cultural-2027.jpg",
-    "imgSrc": "site da Maratona Cultural (página do evento)"
+    "imgSrc": "site da Maratona Cultural (página do evento)",
+    "checado": "2026-12-23"
   },
   {
     "id": "muitas-maos-bpsc",
@@ -753,13 +754,13 @@
     "cat": "Show",
     "start": "2027-06-17",
     "end": "2027-06-17",
-    "time": "Portões 19h",
-    "venue": "Desgosto",
-    "area": "Florianópolis",
-    "why": "Banda de punk melódico de Gainesville, nos EUA. A página do Songkick (agregador) indica o Desgosto (Rua Padre Roma, 174), 17/06/2027, portões às 19h.",
-    "url": "https://www.songkick.com/concerts/43248174-hot-water-music-at-desgosto",
-    "src": "Songkick (agregador), página do show; sem página de ingresso",
-    "ver": "confirmar",
+    "time": "19h",
+    "venue": "John Bull Pub Floripa",
+    "area": "Lagoa da Conceição",
+    "why": "Mudou de local: era no Desgosto e agora é no John Bull, segundo a página de venda. Banda de punk melódico de Gainesville, nos EUA, na turnê latino-americana de 2027.",
+    "url": "https://101tickets.com.br/events/details/HOT-WATER-MUSIC-EM-FLORIANOPOLIS",
+    "src": "101 Tickets (venda de ingressos)",
+    "ver": "imprensa",
     "base": 3,
     "tags": [
       "punk",
@@ -767,9 +768,13 @@
     ],
     "added": "2026-12-21T12:00",
     "free": false,
-    "inteira": "a partir de R$ 220,00",
-    "pnote": "Valor do Songkick, que diz apenas \"a partir de\". Confirme a inteira no vendedor.",
-    "updated": "2026-12-21T12:00"
+    "inteira": "R$ 440,00",
+    "pnote": "Meia ou entrada com 1 kg de alimento: R$ 220,00. Valores do 3º lote, vistos em 23/12/2026. Os lotes mudam.",
+    "updated": "2026-12-23T17:34",
+    "photo": "img/john-bull-local.jpg",
+    "imgSrc": "site do John Bull Floripa",
+    "photoKind": "local",
+    "photoPos": "50% 40%"
   },
   {
     "id": "domingo-gratuito-museu-florianopolis",
@@ -795,7 +800,8 @@
     "imgUrl": "https://www.sesc-sc.com.br/Manager/show_image.php?show_arquivo=institucional&show_campo=institucional_imagem_pq&show_chave=Institucional_id=16284",
     "free": true,
     "updated": "2026-12-21T12:00",
-    "photo": "img/museu-florianopolis.jpg"
+    "photo": "img/museu-florianopolis.jpg",
+    "checado": "2026-12-23"
   },
   {
     "id": "natal-grunge-frostbier-grit-revenge",
@@ -853,15 +859,15 @@
     "cat": "Show",
     "start": "2027-01-07",
     "end": "2027-01-07",
-    "time": "Portões 19h",
+    "time": "19h. 18+",
     "venue": "Desgosto",
     "area": "Florianópolis",
     "free": false,
-    "inteira": "a partir de R$ 140,00",
-    "why": "Cantor e compositor de folk punk dos EUA, ex-Hot Water Music, no Desgosto (Rua Padre Roma, 174). Dados do Songkick (agregador).",
-    "url": "https://www.songkick.com/concerts/43310929-chuck-ragan-at-desgosto",
-    "src": "Songkick (agregador), página do show; sem página de ingresso",
-    "ver": "confirmar",
+    "inteira": "R$ 280,00",
+    "why": "Cantor e compositor de folk punk dos EUA, vocalista do Hot Water Music, no Desgosto (Rua Padre Roma, 174). A turnê segue para Curitiba e São Paulo.",
+    "url": "https://101tickets.com.br/events/details/Chuck-Ragan-em-Florianopolis",
+    "src": "101 Tickets (venda de ingressos)",
+    "ver": "imprensa",
     "base": 3,
     "tags": [
       "punk",
@@ -870,8 +876,8 @@
       "bar"
     ],
     "added": "2026-12-21T12:00",
-    "pnote": "Valor do Songkick, que diz apenas \"a partir de\". Confirme a inteira no vendedor.",
-    "updated": "2026-12-21T12:00"
+    "pnote": "Meia ou entrada com 1 kg de alimento: R$ 140,00. Valores do 3º lote, vistos em 23/12/2026. Os lotes mudam.",
+    "updated": "2026-12-23T17:34"
   },
   {
     "id": "john-bull-noite-brasileira-27-12",
@@ -996,16 +1002,16 @@
     "cat": "Show",
     "start": "2027-02-06",
     "end": "2027-02-06",
-    "time": "Portões 19h",
+    "time": "19h. 18+",
     "venue": "John Bull Pub Floripa",
     "area": "Lagoa da Conceição",
     "free": false,
-    "inteira": "a partir de R$ 100,00",
-    "pnote": "Valor do Songkick, que diz apenas \"a partir de\". Confirme a inteira no vendedor.",
-    "why": "Noite de thrash e punk com o Hirax e as bandas brasileiras Ratos de Porão e Rattus. O Songkick mostra ingressos a partir de R$ 100,00, sem separar inteira e meia.",
-    "url": "https://www.songkick.com/concerts/43494310-hirax-at-john-bull",
-    "src": "Songkick (agregador); a página não mostra o vendedor do ingresso",
-    "ver": "confirmar",
+    "inteira": "R$ 200,00",
+    "pnote": "Meia ou entrada com 1 kg de alimento: R$ 100,00. Valores do 1º lote, vistos em 23/12/2026. Os lotes mudam.",
+    "why": "Bréa Extreme Tour 2027: noite de thrash e punk com o Hirax, dos EUA, o Ratos de Porão e o Rattus.",
+    "url": "https://101tickets.com.br/events/details/BREA-2027-Florianopolis",
+    "src": "101 Tickets (venda de ingressos)",
+    "ver": "imprensa",
     "base": 4,
     "tags": [
       "bar",
@@ -1015,7 +1021,7 @@
       "internacional"
     ],
     "added": "2026-12-21T12:00",
-    "updated": "2026-12-21T12:00",
+    "updated": "2026-12-23T17:34",
     "photo": "img/john-bull-local.jpg",
     "imgSrc": "site do John Bull Floripa",
     "photoKind": "local",
@@ -1027,15 +1033,15 @@
     "cat": "Show",
     "start": "2027-04-08",
     "end": "2027-04-08",
-    "time": "Portões 19h",
+    "time": "18h",
     "venue": "John Bull Pub Floripa",
     "area": "Lagoa da Conceição",
     "free": false,
-    "inteira": "a partir de R$ 110,00",
+    "inteira": "R$ 500,00",
     "why": "Noite de punk rock melódico, com a banda americana Face To Face e as convidadas Satanic Surfers, Pulley e Ways Away.",
-    "url": "https://www.songkick.com/concerts/43467368-face-to-face-at-john-bull",
-    "src": "Songkick (agregador)",
-    "ver": "confirmar",
+    "url": "https://101tickets.com.br/events/details/We-x-Are-x-One-x-Tour-x-2027-x-Florianopolis",
+    "src": "101 Tickets (venda de ingressos)",
+    "ver": "imprensa",
     "base": 4,
     "tags": [
       "bar",
@@ -1044,8 +1050,8 @@
       "internacional"
     ],
     "added": "2026-12-21T12:00",
-    "pnote": "Valor do Songkick, que diz apenas \"a partir de\". Confirme a inteira no vendedor.",
-    "updated": "2026-12-21T12:00",
+    "pnote": "Meia ou entrada com 1 kg de alimento: R$ 250,00. Valores do 2º lote, vistos em 23/12/2026. Os lotes mudam. O combo de R$ 110,00 (camiseta, adesivo e chaveiro) não vale como ingresso.",
+    "updated": "2026-12-23T17:34",
     "photo": "img/john-bull-local.jpg",
     "imgSrc": "site do John Bull Floripa",
     "photoKind": "local",
@@ -1277,7 +1283,8 @@
     "photo": "img/franz-local.jpg",
     "imgSrc": "site do Franz Cabaret",
     "photoKind": "local",
-    "photoPos": "50% 38%"
+    "photoPos": "50% 38%",
+    "checado": "2026-12-23"
   },
   {
     "id": "delfino-146-arele-comadres-12-01",
@@ -1345,8 +1352,8 @@
     "inteira": null,
     "why": "Show de reggae roots da banda Wadada no Ovelha Negra Collective, na Praia do Santinho.",
     "url": "https://tocaonde.com.br/events/394616-wadada-ovelha-negra-collective-florianopolis",
-    "src": "TocaOnde (agregador)",
-    "ver": "confirmar",
+    "src": "TocaOnde (agregador), que reproduz o post da casa",
+    "ver": "imprensa",
     "base": 3,
     "tags": [
       "bar",
@@ -1354,7 +1361,7 @@
       "banda local"
     ],
     "added": "2026-12-21T12:00",
-    "updated": "2026-12-23T08:13"
+    "updated": "2026-12-23T17:34"
   },
   {
     "id": "galeria-lama-dandara-negra-si-23-12",
@@ -1362,15 +1369,15 @@
     "cat": "Show",
     "start": "2026-12-23",
     "end": "2026-12-23",
-    "time": "Show 20h30. Abertura às 18h segundo post citado na página",
+    "time": "Portas 18h, sarau 19h30, show 20h30",
     "venue": "Galeria Lama",
     "area": "Florianópolis",
     "free": false,
     "inteira": "a partir de R$ 30,00",
     "why": "Noite de MPB com quatro artistas na Galeria Lama.",
     "url": "https://tocaonde.com.br/events/409654-dandara-manoela-galeria-lama-florianopolis",
-    "src": "TocaOnde (agregador)",
-    "ver": "confirmar",
+    "src": "TocaOnde (agregador), que reproduz o post da produção",
+    "ver": "imprensa",
     "base": 3,
     "tags": [
       "bar",
@@ -1378,7 +1385,7 @@
       "música autoral"
     ],
     "added": "2026-12-21T12:00",
-    "updated": "2026-12-21T12:00",
+    "updated": "2026-12-23T17:34",
     "pnote": "Valor do 1º lote, segundo um post do Instagram citado pela TocaOnde. Os lotes mudam."
   },
   {
@@ -1394,8 +1401,8 @@
     "inteira": null,
     "why": "Samba de Natal com Preta Vivi, Thiago Guieiro e Diogo do Cavaco na Casa Odara.",
     "url": "https://tocaonde.com.br/events/422429-preta-vivi-casa-odara-florianopolis",
-    "src": "TocaOnde (agregador)",
-    "ver": "confirmar",
+    "src": "TocaOnde (agregador), que reproduz o post da casa",
+    "ver": "imprensa",
     "base": 3,
     "tags": [
       "bar",
@@ -1403,7 +1410,7 @@
       "Natal"
     ],
     "added": "2026-12-21T12:00",
-    "updated": "2026-12-21T12:00"
+    "updated": "2026-12-23T17:34"
   },
   {
     "id": "nidus-naquela-mesa-27-12",
@@ -1492,8 +1499,8 @@
     "inteira": null,
     "why": "Roda Ginga Mulher, com Debora Machado e mais artistas (8 atrações no total), no Boteco Zé Mané, em Coqueiros.",
     "url": "https://tocaonde.com.br/events/366544-roda-ginga-mulher-boteco-ze-mane-florianopolis",
-    "src": "TocaOnde (agregador)",
-    "ver": "confirmar",
+    "src": "TocaOnde (agregador), que reproduz o post do grupo",
+    "ver": "imprensa",
     "base": 2,
     "tags": [
       "bar",
@@ -1501,7 +1508,7 @@
       "artistas mulheres"
     ],
     "added": "2026-12-21T12:00",
-    "updated": "2026-12-21T12:00"
+    "updated": "2026-12-23T17:34"
   },
   {
     "id": "jam-sessions-7-tree-house-26-12",
@@ -1949,22 +1956,22 @@
     "cat": "Show",
     "start": "2027-02-20",
     "end": "2027-02-20",
-    "time": "A confirmar",
+    "time": "Abertura 21h. 18+",
     "venue": "Arena Opus",
     "area": "São José",
-    "why": "Show do grupo Raça Negra na Arena Opus (SC-281, 4000, São José).",
-    "url": "https://www.arenaopus.com/",
-    "src": "Site oficial da Arena Opus",
-    "ver": "confirmar",
+    "why": "Show da turnê \"Me Leva Junto Com Você\", do grupo Raça Negra, na Arena Opus (SC-281, 4000, São José).",
+    "url": "https://minhaentrada.com.br/evento/-raca-negra-na-arena-opus-30909",
+    "src": "Minha Entrada (venda de ingressos)",
+    "ver": "imprensa",
     "base": 2,
     "tags": [
       "pagode"
     ],
     "added": "2026-12-23T00:11",
-    "updated": "2026-12-23T00:11",
+    "updated": "2026-12-23T17:34",
     "free": false,
     "inteira": null,
-    "pnote": "O site da Arena Opus não informa horário nem preço. Venda em minhaentrada.com.br. Visto em 23/12/2026."
+    "pnote": "A página de venda não mostra os valores. Desconto de 40% com 1 kg de alimento. Visto em 23/12/2026."
   },
   {
     "id": "kid-abelha-arena-opus-06-03",
@@ -1972,23 +1979,23 @@
     "cat": "Show",
     "start": "2027-03-06",
     "end": "2027-03-06",
-    "time": "A confirmar",
+    "time": "Show 21h",
     "venue": "Arena Opus",
     "area": "São José",
-    "why": "Turnê de reencontro do Kid Abelha. O show estava anunciado para 17/10/2026 e agora aparece em 06/03/2027.",
+    "why": "Turnê de reencontro do Kid Abelha. O show era em 17/10/2026 e passou para 06/03/2027. Quem comprou para a data antiga não precisa trocar o ingresso.",
     "url": "https://www.arenaopus.com/",
-    "src": "Site oficial da Arena Opus",
-    "ver": "confirmar",
+    "src": "Site da Arena Opus. Horário publicado pelo Voyage Voyage, com base na Ticketmaster",
+    "ver": "imprensa",
     "base": 4,
     "tags": [
       "pop rock",
       "rock brasileiro"
     ],
     "added": "2026-12-23T00:11",
-    "updated": "2026-12-23T00:11",
+    "updated": "2026-12-23T17:34",
     "free": false,
     "inteira": null,
-    "pnote": "O site da Arena Opus não informa horário nem preço. Venda em ticketmaster.com.br. Visto em 23/12/2026."
+    "pnote": "Preço não encontrado. Venda em ticketmaster.com.br. A agenda do Pensa no Evento marca 18h, que pode ser a abertura dos portões. Visto em 23/12/2026."
   },
   {
     "id": "slash-myles-kennedy-arena-opus-10-04",
@@ -1996,23 +2003,23 @@
     "cat": "Show",
     "start": "2027-04-10",
     "end": "2027-04-10",
-    "time": "A confirmar",
+    "time": "Abertura 19h. Menores de 16 com responsável",
     "venue": "Arena Opus",
     "area": "São José",
     "why": "Primeiro dos quatro shows no Brasil da turnê mundial do guitarrista do Guns N' Roses.",
-    "url": "https://www.arenaopus.com/",
-    "src": "Site oficial da Arena Opus",
-    "ver": "confirmar",
+    "url": "https://www.deolhonailha.com.br/florianopolis/noticias/slash-arena-opus-sao-jose-flying-blind-tour-2027/",
+    "src": "De Olho na Ilha",
+    "ver": "imprensa",
     "base": 4,
     "tags": [
       "rock",
       "internacional"
     ],
     "added": "2026-12-23T00:11",
-    "updated": "2026-12-23T00:11",
+    "updated": "2026-12-23T17:34",
     "free": false,
-    "inteira": null,
-    "pnote": "O site da Arena Opus não informa horário nem preço. Venda em minhaentrada.com.br. Visto em 23/12/2026."
+    "inteira": "R$ 350,00",
+    "pnote": "Pista, 1º lote. Entrada social R$ 210,00 e meia R$ 175,00. Pista Premium R$ 650,00. Venda em minhaentrada.com.br. Os lotes mudam."
   },
   {
     "id": "bela-fera-symphonic-arena-opus-11-04",

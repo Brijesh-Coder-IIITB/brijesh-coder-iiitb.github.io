@@ -167,8 +167,8 @@
     "tipo": "agregador",
     "situacao": "ativa",
     "desde": "2026-12-22",
-    "visita": null,
-    "nota": "Recusa acesso direto."
+    "visita": "2026-12-23",
+    "nota": "Recusa leitura simples, mas abre no navegador. No fim da página reproduz o post da casa ou do artista."
   },
   {
     "nome": "Songkick",
@@ -493,5 +493,23 @@
     "desde": "2026-12-23",
     "visita": "2026-12-23",
     "nota": "Forró, choro aos sábados e samba aos domingos. O sitemap.xml lista todas as noites; preços só aparecem em navegador."
+  },
+  {
+    "nome": "Minha Entrada",
+    "url": "https://minhaentrada.com.br/",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Vende shows da Arena Opus. A página do evento abre em leitura simples e mostra data e abertura, mas não os valores."
+  },
+  {
+    "nome": "101 Tickets",
+    "url": "https://101tickets.com.br/",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Vende shows de punk, rock e metal do Desgosto e do John Bull. Só mostra o conteúdo no navegador, depois de alguns segundos."
   }
 ]
