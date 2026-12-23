@@ -713,8 +713,8 @@ footer .fl{display:flex;flex-wrap:wrap;gap:0 28px}
 footer .fl button{border:0;background:none;font-family:inherit;cursor:pointer}footer .fl a,footer .fl button{display:inline-flex;align-items:center;min-height:44px;padding:0;color:var(--ink);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 @media(pointer:coarse){.fk{min-height:44px}}
 @media(max-width:1080px){footer .fr{grid-template-columns:minmax(0,1fr)}footer .fb{display:flex;flex-wrap:wrap;align-items:center;gap:16px 36px}footer .fb p{margin:0}}
-@media(max-width:760px){footer .fcols{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}footer .fcols>:last-child{grid-column:1/-1}footer .fcols>:last-child ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.fk{gap:7px}.fbase{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:374px){footer .fcols,footer .fcols>:last-child ul{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);column-gap:12px}.fk{gap:6px;font-size:16px}.fk b{font-size:13px}}
+@media(max-width:760px){footer .fcols{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}footer .fcols>:last-child{grid-column:1/-1}footer .fcols>:last-child ul{display:flex;flex-wrap:wrap;gap:0 28px}.fk{gap:7px}.fbase{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:374px){footer .fcols{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);column-gap:12px}.fk{gap:6px;font-size:16px}.fk b{font-size:13px}}
 /* celular: capa à esquerda, com a data sobre ela, para a lista não ficar longa */
 @media(max-width:640px){.gs+.gs{margin-top:52px}.gg{grid-template-columns:minmax(0,1fr);gap:12px}
 .gz{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:1fr auto}
@@ -1311,7 +1311,7 @@ function renderFoot(){
   const qd=w=>{const x=mk({when:w});x.n=visible(x.S).filter(dated).length;return x};
   const C=[['O que ver',[['Shows',mk({cat:['Show']})],['Exposições',mk({cat:['Exposição']})],['Teatro',mk({cat:['Teatro']})],['Gratuitos',mk({price:'free'})]]],
     ['Quando',[['Hoje',qd('d:'+todayStr())],['Fim de semana',qd('weekend')],['Próximos 7 dias',qd('7')],['Próximo mês',qd('nextmonth')]]],
-    ['Minhas marcações',['new','fol','vou','went'].map(k=>[CHIP_LABEL[k],ch(k)])]];
+    ['Minhas marcações',['fol','vou','went'].map(k=>[CHIP_LABEL[k],ch(k)])]];
   fAt=[];
   $('fNav').innerHTML=C.filter(c=>c[1].length).map(([h,l])=>`<div><h2>${h}</h2><ul>${l.map(([t,x])=>`<li><button type="button" class="fk" data-fk="${fAt.push(x.S)-1}"><span>${esc(t)}</span>${x.n?`<b>${x.n}</b>`:''}</button></li>`).join('')}</ul></div>`).join('');
 }
