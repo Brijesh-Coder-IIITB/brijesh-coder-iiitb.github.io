@@ -857,7 +857,7 @@ footer .fl a{display:inline-flex;align-items:center;min-height:44px;padding:0;co
 </div>
 <div class="w fbase">
  <div class="fx">
-  <p id="confTxt">Agenda conferida diariamente.</p>
+  <p id="confTxt">Agenda atualizada diariamente.</p>
   <p><b>A confirmar</b>: falta local ou horário, ou só apareceu em listagem. Confira antes de comprar.</p>
  </div>
  <div class="fl"><a href="#">Voltar ao topo</a></div>
@@ -1225,8 +1225,10 @@ function render(){
   if(!entered&&list.length){entered=true;[...out.querySelectorAll('.gz,.dg,.cz')].slice(0,12).forEach((c,i)=>{c.style.animation=`rise .7s cubic-bezier(.2,.7,.2,1) ${i*45}ms backwards`})}
   renderFacets();renderApplied();renderQuick();renderDias();renderSub();renderDlg();renderFoot();
 }
+/* data e hora em que a agenda foi atualizada (status.json); vale para todos, não depende de quem visita */
+let atual='';
 function renderSub(){
-  const parts=['Teatro, shows e exposições',reviewDay()?`última atualização em ${br(reviewDay())}`:'primeira visita: tudo aparece como novidade',syncMsg].filter(Boolean);
+  const parts=['Teatro, shows e exposições',!reviewDay()?'primeira visita: tudo aparece como novidade':atual&&`última atualização em ${br(atual.slice(0,10))}`,syncMsg].filter(Boolean);
   $('sub').textContent=parts.join(' · ');
 }
 /* mantém o foco do teclado quando um bloco de botões é redesenhado */
@@ -1793,7 +1795,11 @@ function restore(d){
 async function start(hot){
   restore(hot);
   try{const r=await fetch('events.json',{cache:'no-store'});EV=await r.json()}catch(err){$('out').innerHTML='<div class="empty">Não consegui carregar a lista de eventos. Recarregue a página.</div>';return}
-  fetch('status.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(/^\d{4}-\d\d-\d\d$/.test(d.conferido))$('confTxt').textContent=daysBetween(d.conferido,todayStr())>2?`Atenção: a agenda não é conferida desde ${br(d.conferido)}.`:`Agenda conferida em ${br(d.conferido)}.`}).catch(()=>{});
+  fetch('status.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+    const m=/^(\d{4}-\d\d-\d\d)T(\d\d):(\d\d)$/.exec(d.atualizado);if(!m)return;
+    atual=d.atualizado;renderSub();
+    $('confTxt').textContent=daysBetween(m[1],todayStr())>2?`Atenção: a agenda não é atualizada desde ${br(m[1])}.`:`Última atualização: ${br(m[1])}, às ${+m[2]}h${m[3]==='00'?'':m[3]}`;
+  }).catch(()=>{});
   buildCV();renderVenues();initSk();syncControls();render();connect();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);

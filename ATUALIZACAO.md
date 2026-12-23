@@ -54,6 +54,7 @@ Só mudam em uma atualização: `events.json`, `status.json`, `fontes.json` e, s
 
 ## status.json
 - `conferido`: data da conferência (`AAAA-MM-DD`), mesmo quando nada mudou.
+- `atualizado`: data e hora de São Paulo (`AAAA-MM-DDTHH:MM`) do fim da rodada. Aparece na página como "Última atualização". Preencha logo antes de enviar, sempre que mudar `conferido`, mesmo sem evento novo.
 - `curadoria`: registro interno sobre a programação dos teatros (não aparece mais na página). Atualize quando deixar de ser verdade.
 
 ## Antes de enviar
