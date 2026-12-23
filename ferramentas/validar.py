@@ -36,8 +36,7 @@ for e in ev:
         if e.get('cat') != 'Exposição' and not e.get('start'): x('show ou peça sem data')
         if e.get('start') and e.get('end') and e['end'] < e['start']: x('termina antes de começar')
         if not re.match(r'https?://[^\s]+$', str(e.get('url'))) or 'utm_' in str(e.get('url')): x('link inválido ou com utm_')
-        if e.get('photoKind') == 'local' or (novo and e.get('photo')): x('evento novo entra sem foto e foto de local não é usada: a página mostra a nossa ilustração')
-        if e.get('photo') and not (R / e['photo']).is_file(): x('foto não existe')
+        if set(e) & {'photo', 'imgSrc', 'imgUrl', 'photoKind', 'photoPos'}: x('a agenda não usa fotos: tire photo, imgSrc, imgUrl, photoKind e photoPos')
         if re.search('[\u2014\u2015]', json.dumps(e, ensure_ascii=False)): x('tem travessão longo')
         agora = (D.datetime.now(D.timezone.utc) - D.timedelta(hours=3)).strftime('%Y-%m-%dT%H:%M')
         if novo:
