@@ -5,7 +5,7 @@
 // o endereço antigo continua aceito: quem está com a página velha aberta não perde marcações
 const ORIGENS = ['https://radarculturalfloripa.github.io', 'https://heberalvares.github.io'];
 const MAX_ERROS = 10, JANELA = 15 * 60 * 1000, MAX_ITENS = 500, MAX_BYTES = 300000;
-const CONVITE_USOS = 20, CONVITE_DIAS = 30;
+const CONVITE_DIAS = 30;
 const DECISOES = ['', 'vou', 'talvez', 'nao', 'fui'];
 
 const cab = { 'Vary': 'Origin', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
@@ -29,20 +29,16 @@ const publico = p => ({ id: p.id, nome: p.nome, dono: !!p.dono, ...('reserva' in
 async function criar(env, h, c) {
   const nome = typeof c.nome === 'string' ? c.nome.normalize('NFC').trim().replace(/\s+/g, ' ') : '', nid = nomeId(nome);
   if (nome.length > 30 || !/^[a-z0-9][a-z0-9 ._-]{1,29}$/.test(nid)) return json({ erro: 'nome_invalido' }, 400);
-  /* repetir o mesmo pedido (internet caiu na volta) não dá erro nem gasta outro convite */
+  /* repetir o mesmo pedido (internet caiu na volta) não dá erro */
   const ja = await env.DB.prepare('SELECT id, nome, dono FROM perfis WHERE acesso = ?1 AND nome_id = ?2').bind(h, nid).first();
   if (ja) return json({ perfil: publico(ja) });
   const cv = await resumo('convite:' + (typeof c.convite === 'string' ? c.convite : '')), agora = Date.now();
-  const vale = await env.DB.prepare('SELECT 1 AS ok FROM convites WHERE resumo = ?1 AND usos < maximo AND ate > ?2').bind(cv, agora).first();
+  const vale = await env.DB.prepare('SELECT 1 AS ok FROM convites_links WHERE resumo = ?1 AND ate > ?2').bind(cv, agora).first();
   if (!vale) return null;
   if (await env.DB.prepare('SELECT 1 AS ok FROM perfis WHERE nome_id = ?').bind(nid).first()) return json({ erro: 'nome' }, 409);
   const id = crypto.randomUUID();
-  /* os dois comandos valem juntos: o convite só é gasto se o perfil nascer */
   try {
-    await env.DB.batch([
-      env.DB.prepare('INSERT INTO perfis (id, nome, nome_id, acesso, dono, criado) SELECT ?1, ?2, ?3, ?4, 0, ?5 WHERE EXISTS (SELECT 1 FROM convites WHERE resumo = ?6 AND usos < maximo AND ate > ?7)').bind(id, nome, nid, h, new Date(agora).toISOString(), cv, agora),
-      env.DB.prepare('UPDATE convites SET usos = usos + 1 WHERE resumo = ?1 AND EXISTS (SELECT 1 FROM perfis WHERE id = ?2)').bind(cv, id)
-    ]);
+    await env.DB.prepare('INSERT INTO perfis (id, nome, nome_id, acesso, dono, criado) SELECT ?1, ?2, ?3, ?4, 0, ?5 WHERE EXISTS (SELECT 1 FROM convites_links WHERE resumo = ?6 AND ate > ?7)').bind(id, nome, nid, h, new Date(agora).toISOString(), cv, agora).run();
   } catch (e) {
     if (/UNIQUE/i.test(String(e))) return json({ erro: 'nome' }, 409);
     throw e;
@@ -65,7 +61,7 @@ async function reservar(env, p) {
   const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   let r = '';
   while (r.length < 20) for (const b of crypto.getRandomValues(new Uint8Array(32))) if (b < 248 && r.length < 20) r += abc[b % 31];
-  await env.DB.prepare('INSERT INTO reservas (perfil, resumo, criado) VALUES (?1, ?2, ?3) ON CONFLICT(perfil) DO UPDATE SET resumo = ?2, criado = ?3').bind(p.id, await resumo('reserva:' + r), new Date().toISOString()).run();
+  await env.DB.prepare('INSERT INTO reservas (perfil, resumo, criado) SELECT ?1, ?2, ?3 WHERE EXISTS (SELECT 1 FROM perfis WHERE id = ?1) ON CONFLICT(perfil) DO UPDATE SET resumo = ?2, criado = ?3').bind(p.id, await resumo('reserva:' + r), new Date().toISOString()).run();
   return json({ reserva: r.match(/.{5}/g).join('-') });
 }
 
@@ -89,16 +85,32 @@ async function redefinir(env, h, c) {
   return typeof c.reserva === 'string' ? usarReserva(env, h, nid, c.reserva) : null;
 }
 
+/* o dono cria quantos links quiser; cada um vale 30 dias, sem limite de pessoas, e não cancela os outros */
 async function convidar(env) {
-  const token = sorteia();
-  const ate = Date.now() + CONVITE_DIAS * 864e5;
-  await env.DB.prepare('INSERT INTO convites (id, resumo, usos, maximo, ate) VALUES (1, ?1, 0, ?2, ?3) ON CONFLICT(id) DO UPDATE SET resumo = ?1, usos = 0, maximo = ?2, ate = ?3').bind(await resumo('convite:' + token), CONVITE_USOS, ate).run();
-  return json({ convite: token, maximo: CONVITE_USOS, ate: new Date(ate).toISOString() });
+  const token = sorteia(), agora = Date.now(), ate = agora + CONVITE_DIAS * 864e5;
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM convites_links WHERE ate <= ?').bind(agora),
+    env.DB.prepare('INSERT INTO convites_links (resumo, ate) VALUES (?1, ?2)').bind(await resumo('convite:' + token), ate)
+  ]);
+  return json({ convite: token, ate: new Date(ate).toISOString() });
+}
+
+async function cancelarConvites(env) {
+  await env.DB.prepare('DELETE FROM convites_links').run();
+  return json({ cancelados: true });
+}
+
+/* a própria pessoa apaga tudo o que é dela; o nome confirma o pedido. O perfil do dono fica fora: sem ele ninguém convida */
+async function excluir(env, p, c) {
+  if (p.dono) return json({ erro: 'dono' }, 403);
+  if (nomeId(typeof c.nome === 'string' ? c.nome : '') !== nomeId(p.nome)) return json({ erro: 'nome' }, 400);
+  await env.DB.batch(['DELETE FROM marcas_perfil WHERE perfil = ?', 'DELETE FROM reservas WHERE perfil = ?', 'DELETE FROM perfis WHERE id = ?'].map(q => env.DB.prepare(q).bind(p.id)));
+  return json({ excluido: true });
 }
 
 async function sincronizar(env, p, c) {
   const lote = [];
-  const grava = env.DB.prepare('INSERT INTO marcas_perfil (perfil, id, dados, em) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(perfil, id) DO UPDATE SET dados = ?3, em = ?4 WHERE ?4 > em');
+  const grava = env.DB.prepare('INSERT INTO marcas_perfil (perfil, id, dados, em) SELECT ?1, ?2, ?3, ?4 WHERE EXISTS (SELECT 1 FROM perfis WHERE id = ?1) ON CONFLICT(perfil, id) DO UPDATE SET dados = ?3, em = ?4 WHERE ?4 > em');
   for (const [id, x] of Object.entries(c.items || {}).slice(0, MAX_ITENS)) {
     const o = /^[a-z0-9][\w-]{0,119}$/i.test(id) && limpa(x);
     if (o) lote.push(grava.bind(p.id, id, JSON.stringify(o), o.updatedAt));
@@ -125,7 +137,7 @@ export default {
   async responder(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cab, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Max-Age': '86400' } });
     const rota = new URL(req.url).pathname;
-    if (req.method !== 'POST' || !['/criar', '/sync', '/convite', '/trocar', '/redefinir', '/reserva'].includes(rota)) return json({ erro: 'rota' }, 404);
+    if (req.method !== 'POST' || !['/criar', '/sync', '/convite', '/trocar', '/redefinir', '/reserva', '/excluir', '/cancelar-convites'].includes(rota)) return json({ erro: 'rota' }, 404);
     try {
       const chave = /^Bearer ([0-9a-f]{64})$/.exec(req.headers.get('Authorization') || '')?.[1];
       if (!chave) return json({ erro: 'codigo' }, 401);
@@ -148,9 +160,13 @@ export default {
       const p = await env.DB.prepare('SELECT id, nome, dono, EXISTS (SELECT 1 FROM reservas r WHERE r.perfil = perfis.id) AS reserva FROM perfis WHERE acesso = ?').bind(h).first();
       if (!p) return await falhou('codigo');
       if (t) await env.DB.prepare('DELETE FROM tentativas WHERE ip = ?').bind(ip).run();
+      /* registro de erros não fica guardado: some depois de um dia */
+      await env.DB.prepare('DELETE FROM tentativas WHERE desde < ?').bind(agora - 864e5).run();
+      if (rota === '/excluir') return await excluir(env, p, c);
       if (rota === '/trocar') return await trocar(env, p, c);
       if (rota === '/reserva') return await reservar(env, p);
       if (rota === '/convite') return p.dono ? await convidar(env) : json({ erro: 'dono' }, 403);
+      if (rota === '/cancelar-convites') return p.dono ? await cancelarConvites(env) : json({ erro: 'dono' }, 403);
       return await sincronizar(env, p, c);
     } catch (e) {
       console.error(e);
