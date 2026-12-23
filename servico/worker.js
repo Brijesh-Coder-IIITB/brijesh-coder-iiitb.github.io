@@ -1,9 +1,9 @@
-// Radar cultural: guarda as marcações e notas de cada perfil em um banco D1 (binding "DB").
+// Ilha em Cartaz: guarda as marcações e notas de cada perfil em um banco D1 (binding "DB").
 // Cada pessoa tem um perfil próprio. Criar perfil exige um convite, que só o dono gera.
 // O código de acesso nunca chega aqui: o navegador envia só uma chave derivada dele,
 // e o banco guarda apenas o resumo (SHA-256) dessa chave.
-// o endereço antigo continua aceito: quem está com a página velha aberta não perde marcações
-const ORIGENS = ['https://radarculturalfloripa.github.io', 'https://heberalvares.github.io'];
+// os endereços antigos continuam aceitos: quem está com a página velha aberta não perde marcações
+const ORIGENS = ['https://ilhaemcartaz.github.io', 'https://radarculturalfloripa.github.io', 'https://heberalvares.github.io'];
 const MAX_ERROS = 10, JANELA = 15 * 60 * 1000, MAX_ITENS = 500, MAX_BYTES = 300000;
 const CONVITE_DIAS = 30;
 const DECISOES = ['', 'vou', 'talvez', 'nao', 'fui'];
