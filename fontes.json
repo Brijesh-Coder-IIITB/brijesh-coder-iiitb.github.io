@@ -484,5 +484,14 @@
     "desde": "2026-12-23",
     "visita": "2026-12-23",
     "nota": "Forró e shows na praia, no Campeche. Abrir em navegador."
+  },
+  {
+    "nome": "O Araçá (site da casa)",
+    "url": "https://oaraca.com.br/",
+    "tipo": "oficial",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Forró, choro aos sábados e samba aos domingos. O sitemap.xml lista todas as noites; preços só aparecem em navegador."
   }
 ]
