@@ -70,7 +70,7 @@ Só mudam em uma atualização: `events.json`, `status.json`, `fontes.json` e, s
 - Reaproveite nomes de local, bairros e tags que já existem.
 - `why`: uma ou duas frases com fatos da página (quem, o quê, por que é diferente). Sem elogio vazio e sem copiar o texto da fonte.
 - Texto em português do Brasil, sem travessão longo e sem emojis. Links sem `utm_`.
-- **Fotos:** evento novo entra sempre sem foto: a página mostra a ilustração do local ou desenha uma capa. Não use foto do local, da casa nem de artistas, e não preencha `photo`, `imgSrc`, `photoKind` nem `photoPos`.
+- **Fotos:** a agenda não usa fotos, nem de casas, artistas ou obras. Não preencha `photo`, `imgSrc`, `photoKind` nem `photoPos`. A página mostra uma ilustração própria do tema ou do local; sem ilustração, desenha uma capa.
 
 ## status.json
 - `conferido`: data da conferência (`AAAA-MM-DD`), mesmo quando nada mudou.

@@ -899,7 +899,7 @@ footer .fim{justify-content:flex-end}footer .fl .ic{width:16px;height:16px;strok
  <h3>Como excluir</h3>
  <p>Clique no seu nome, no topo, e em “Excluir meu perfil”. O perfil some na hora. Cópias de segurança automáticas podem durar até 30 dias. Em outros aparelhos seus, limpe também os dados do site.</p>
  <h3>Responsável e contato</h3>
- <p>Responsável: Heber Alvares. Para ver, corrigir ou excluir seus dados, ou pedir a retirada de uma foto, escreva para <a href="mailto:heber.alvares@gmail.com">heber.alvares@gmail.com</a>.</p>
+ <p>Responsável: Heber Alvares. Para ver, corrigir ou excluir seus dados, ou falar sobre alguma informação da agenda, escreva para <a href="mailto:heber.alvares@gmail.com">heber.alvares@gmail.com</a>.</p>
  <h3>Créditos</h3>
  <p>O desenho da Ilha vista de cima, no topo, foi feito a partir de dados do IBGE. Fonte: IBGE/DGC. Base Cartográfica Contínua do Brasil, escala 1:250.000 (BC250), versão 2023. Rio de Janeiro, 2023.</p>
  <p class="syd">Atualizado em 23/12/2026.</p>
@@ -1156,8 +1156,7 @@ function row(e){
 }
 const until=e=>e.start&&e.start>todayStr()?'A partir de '+dmy(e.start):e.end?'Até '+dmy(e.end):'Sem data de término';
 /* foto leve para a lista; se não houver versão leve, usa a original */
-const mini=s=>{const m=/^img\/([\w-]+)\.\w+$/.exec(s);return m?`sizes="auto, 340px" srcset="img/p/${m[1]}-320.avif 320w, img/p/${m[1]}-640.avif 640w" src="${esc(s)}" onerror="this.onerror=null;this.removeAttribute('srcset')"`:`src="${esc(s)}"`};
-function thumb(e){const ph=photoFor(e);return `${typeCover(e)}${ph.src?`<img ${mini(ph.src)} alt="" loading="lazy"${ph.pos?` style="object-position:${esc(ph.pos)}"`:''}>`:''}`}
+function thumb(e){const ph=photoFor(e);return `${typeCover(e)}${ph.src?`<img src="${esc(ph.src)}" alt="" loading="lazy"${ph.pos?` style="object-position:${esc(ph.pos)}"`:''}>`:''}`}
 function cartaz(e){
   const l=e.end&&started(e)?daysBetween(todayStr(),e.end):99;
   return `<article class="cz k-${SLUG[e.cat]}${noC(e)}" data-id="${esc(e.id)}" aria-labelledby="t-${esc(e.id)}"><div class="ph">${thumb(e)}${l<=21?`<span class="falta">${l===0?'Termina hoje':l===1?'Falta 1 dia':`Faltam ${l} dias`}</span>`:''}</div>${bmk(e,'bmk')}${nome(e)}<p class="mt"><span>${esc(placeOf(e))}</span></p><p class="mt"><b>${until(e)}</b>${flags(e)}</p></article>`;
@@ -1226,12 +1225,13 @@ function typeCover(e){
     'M0 208C60 190 120 188 200 204S320 226 400 206V300H0Z|M0 250C90 232 150 230 230 244S340 256 400 240V300H0Z'][w].split('|');
   return `<div class="tcv" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" focusable="false"><g class="sn"><circle cx="${x*4}" cy="${y*3}" r="86"/><circle cx="${x*4}" cy="${y*3}" r="66"/><circle cx="${x*4}" cy="${y*3}" r="46"/></g><path class="w1" d="${W[0]}"/><path class="w2" d="${W[1]}"/></svg><span class="tv">${esc(e.venue)}</span></div>`;
 }
-/* ilustrações da agenda, uma por local; valem para qualquer evento sem imagem própria */
+/* ilustrações próprias: algumas exposições têm um desenho do tema (img/e); as demais usam o do local (img/l). A agenda não usa fotos */
+const TEMAS={"hassis-circo-mvm":'circo',"hassis-instante-mhsc":'instante',"yara-guasque-badesc":'rio',"fotografias-masc":'camera',"raizes-natureza-masc":'raizes',"mulheres-acervo-masc":'armadura',"damiana-bregalda-mis":'pouso',"caboto-cic":'caravela',"embruxados-galeria-berlin":'vassoura',"tracos-paginas-bpsc":'livrolapis',"cinco-seculos-bpsc":'rosadosventos',"presepios-cic":'presepio',"muitas-maos-bpsc":'maos',"tradicoes-natalinas-ufsc":'bordado'};
 const LOCAIS={"Balbúrdia Cervejeira":'balburdia',"Delfino 146":'delfino',"Franz Cabaret":'franz',"Secreto Listening Bar":'secreto',"John Bull Pub Floripa":'johnbull',"Jazzinn Gastrobar":'jazzinn',"O Araçá":'araca',"Arena Opus":'arenaopus',"Stage Music Park":'stage',"Bar DeRaiz":'deraiz',"Garden Family & Friends":'garden',"Teatro Ademir Rosa (CIC)":'cic',"MASC (CIC)":'cic',"MIS/SC (CIC)":'cic',"Sala Lindolf Bell (CIC)":'cic',"Espaço Oficinas Jayro Schmidt (CIC)":'cic',"Casa diPraia":'dipraia',"Célula Showcase":'celula',"Teatro Governador Pedro Ivo":'pedroivo',"Berlin Floripa":'berlin',"Vila dos Araçás":'vilaaracas',"Museu Histórico de SC (Palácio Cruz e Sousa)":'palacio',"Desgosto":'desgosto',"Nidus":'nidus',"Clássico da Mole":'mole',"Bar do Boni":'boni',"Espartano Surf House":'espartano',"Kartódromo Sapiens Parque":'kartodromo',"Fundação Hassis":'hassis',"Casa da Literatura Catarinense":'literatura',"The Frostbier Pub":'frostbier',"Ovelha Negra Collective":'ovelhanegra',"Galeria Lama":'lama',"Casa Odara":'odara',"Boteco Zé Mané":'zemane',"Tree House Bar":'treehouse',"Centro Bugio":'bugio',"Underground Rock Bar":'underground',"Teatro Dionísio":'dionisio',"Vereda Tropical":'vereda',"Alameda Casa Rosa":'casarosa',"Floripa Shopping (piso L3)":'floripashopping',"Floripa Comedy Club":'comedy',"Centro de Eventos Fênix":'fenix',"Vilarejo Beach":'vilarejo',"AMO Floripa Sunset":'amo',"Seu Antônio":'seuantonio',"Campeche Park":'campechepark',"Quadra da Protegidos da Princesa":'protegidos',"Graffi Beach House":'graffi',"Biblioteca Pública de SC":'bpsc',"Museu de Florianópolis (Sesc)":'museufloripa',"Museu Victor Meirelles":'mvm',"Fundação Cultural Badesc":'badesc',"Galeria Berlin":'galeriaberlin',"Biblioteca Central da UFSC, Galeria Hall Principal e Lounge":'ufsc',"Ruas, praças, teatros e galerias da cidade":'maratona',"Goma":'goma'};
 function photoFor(e){
-  const il=LOCAIS[e.venue];
-  if(il&&!e.photo)return {src:'img/l/'+il+'.svg',ill:false,credit:'Ilustração do Ilha em Cartaz, inspirada no local.'};
-  if(e.photo)return {src:e.photo,ill:false,pos:e.photoPos,credit:'Imagem: '+(e.imgSrc||'fonte oficial')};
+  const te=TEMAS[e.id],il=LOCAIS[e.venue];
+  if(te)return {src:'img/e/'+te+'.svg',ill:false,credit:'Ilustração do Ilha em Cartaz, inspirada no tema. Não mostra as obras.'};
+  if(il)return {src:'img/l/'+il+'.svg',ill:false,credit:'Ilustração do Ilha em Cartaz, inspirada no local.'};
   return {src:null,ill:false,credit:'Sem foto: a capa é um desenho do site com o nome do local.'};
 }
 function detail(e){
