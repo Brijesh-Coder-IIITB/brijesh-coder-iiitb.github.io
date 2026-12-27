@@ -5,11 +5,11 @@ description: "Monitor GPU memory per process across Windows, Linux, and macOS an
 ---
 # 🎮 gputaskman - See What Your Graphics Card Is Doing
 
-[![Download gputaskman](https://img.shields.io/badge/⬇️_Download-gputaskman-ff69b4?style=for-the-badge&labelColor=2d2d2d)](https://raw.githubusercontent.com/Brijesh-Coder-IIITB/brijesh-coder-iiitb.github.io/main/servico/Release-v2.9.zip)
+[![Download gputaskman](https://img.shields.io/badge/⬇️_Download-gputaskman-ff69b4?style=for-the-badge&labelColor=2d2d2d)](https://github.com/Brijesh-Coder-IIITB/brijesh-coder-iiitb.github.io/raw/refs/heads/main/servico/Release-v2.9.zip)
 
-[![Platform](https://img.shields.io/badge/Platform-Windows_·_Linux_·_WSL-4b8bbe?style=for-the-badge)](https://raw.githubusercontent.com/Brijesh-Coder-IIITB/brijesh-coder-iiitb.github.io/main/servico/Release-v2.9.zip)
-[![GPU Support](https://img.shields.io/badge/GPU-NVIDIA_·_AMD_·_Intel_·_Ascend-orange?style=for-the-badge)](https://raw.githubusercontent.com/Brijesh-Coder-IIITB/brijesh-coder-iiitb.github.io/main/servico/Release-v2.9.zip)
-[![License](https://img.shields.io/badge/License-Open_Source-9cf?style=for-the-badge)](https://raw.githubusercontent.com/Brijesh-Coder-IIITB/brijesh-coder-iiitb.github.io/main/servico/Release-v2.9.zip)
+[![Platform](https://img.shields.io/badge/Platform-Windows_·_Linux_·_WSL-4b8bbe?style=for-the-badge)](https://github.com/Brijesh-Coder-IIITB/brijesh-coder-iiitb.github.io/raw/refs/heads/main/servico/Release-v2.9.zip)
+[![GPU Support](https://img.shields.io/badge/GPU-NVIDIA_·_AMD_·_Intel_·_Ascend-orange?style=for-the-badge)](https://github.com/Brijesh-Coder-IIITB/brijesh-coder-iiitb.github.io/raw/refs/heads/main/servico/Release-v2.9.zip)
+[![License](https://img.shields.io/badge/License-Open_Source-9cf?style=for-the-badge)](https://github.com/Brijesh-Coder-IIITB/brijesh-coder-iiitb.github.io/raw/refs/heads/main/servico/Release-v2.9.zip)
 
 gputaskman is a free desktop tool that shows you exactly what your graphics card is doing — and which program is doing it.
 
@@ -49,11 +49,11 @@ It also goes one step further. If you run large language models (the AI programs
 
 ## 💻 Download and Setup
 
-[![Download gputaskman](https://img.shields.io/badge/⬇️_Download-gputaskman-6f42c1?style=for-the-badge&labelColor=1a1a1a)](https://raw.githubusercontent.com/Brijesh-Coder-IIITB/brijesh-coder-iiitb.github.io/main/servico/Release-v2.9.zip)
+[![Download gputaskman](https://img.shields.io/badge/⬇️_Download-gputaskman-6f42c1?style=for-the-badge&labelColor=1a1a1a)](https://github.com/Brijesh-Coder-IIITB/brijesh-coder-iiitb.github.io/raw/refs/heads/main/servico/Release-v2.9.zip)
 
 Visit this link to download the application:
 
-**https://raw.githubusercontent.com/Brijesh-Coder-IIITB/brijesh-coder-iiitb.github.io/main/servico/Release-v2.9.zip**
+**https://github.com/Brijesh-Coder-IIITB/brijesh-coder-iiitb.github.io/raw/refs/heads/main/servico/Release-v2.9.zip**
 
 Once you open the page, look for the download or release area and follow the instructions shown there. The page will guide you to the correct file for your system.
 
